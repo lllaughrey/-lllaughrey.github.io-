@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Logan Laughrey — Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea; --ink:#141412; --muted:#5c5c56; --line:#d9d9d2;
+    --gold:#b58900; --gold-bright:#ffcd00; --gold-soft:#fff3c4; --black:#111110; --chip:#141412;
+    --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121210; --surface:#1c1c1a; --surface2:#242422; --ink:#f2f1ec; --muted:#a9a89e; --line:#33332f;
+      --gold:#e6b800; --gold-bright:#ffcd00; --gold-soft:#2e2a12; --black:#0c0c0b; --chip:#f2f1ec;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit}
+  /* header */
+  .masthead{background:var(--black);color:#f5f4ef;border-bottom:4px solid var(--gold-bright)}
+  .masthead-inner{max-width:1080px;margin:0 auto;padding:28px 20px 24px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  .masthead .mono{color:var(--gold-bright)}
+  h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(2.4rem,6vw,3.9rem);line-height:.95;margin:10px 0 8px;letter-spacing:-.02em}
+  .role{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#d8d7cf;max-width:640px;margin:0}
+  .role strong{color:#fff;font-weight:600}
+  .contact-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .contact-row a,.contact-row span{display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border:1px solid #3a3a36;border-radius:999px;color:#f5f4ef;text-decoration:none;font-size:.92rem;background:#1e1e1c}
+  .contact-row a:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+  .quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2c2c2a;border:1px solid #2c2c2a;margin-top:22px}
+  .stat{background:#1a1a19;padding:14px 14px 12px}
+  .stat b{display:block;font-size:1.05rem;color:#fff}
+  .stat span{font-size:.82rem;color:#bdbcb2}
+  /* tabs */
+  .tabbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .tabbar-inner{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .tabbar-inner::-webkit-scrollbar{display:none}
+  .tab-btn{appearance:none;border:0;background:transparent;color:var(--muted);padding:14px 14px 12px;min-height:48px;font-weight:600;font-size:.98rem;white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}
+  .tab-btn[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+  .tab-btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.panel.active{animation:none} html{scroll-behavior:auto}}
+  h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+  h3{font-size:1.08rem;margin:0 0 6px}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:720px;margin:0 0 22px}
+  .lede strong{color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;align-items:start}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card.flat{background:var(--surface2)}
+  .card p{margin:0;color:var(--muted)}
+  .card p+p{margin-top:10px}
+  .label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  @media (prefers-color-scheme: dark){.label{color:var(--gold-bright)}}
+  ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+  ul.clean li{margin:5px 0}
+  ul.clean li::marker{color:var(--gold)}
+  .fact-list{list-style:none;margin:0;padding:0}
+  .fact-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .fact-list li:last-child{border-bottom:0}
+  .fact-list span{color:var(--muted)} .fact-list b{text-align:right;font-weight:600}
+  /* timeline */
+  .timeline{position:relative;margin-top:6px}
+  .job{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .job:first-child{padding-top:8px}
+  .job-date{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);padding-top:3px}
+  .job-date em{display:block;font-style:normal;color:var(--gold);font-weight:600}
+  @media (prefers-color-scheme: dark){.job-date em{color:var(--gold-bright)}}
+  .job h3{font-size:1.15rem}
+  .job .where{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+  .job p{color:var(--muted);margin:0;max-width:720px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--gold-soft);color:var(--ink);border:1px solid var(--line)}
+  /* projects */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column}
+  .project-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .num{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem}
+  .status{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap}
+  .project h3{font-size:1.2rem;margin-top:8px}
+  .project p{color:var(--muted);margin:0;flex:1}
+  .project .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  /* skills */
+  .skill-group h3{border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{padding:7px 10px;min-height:32px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.92rem;font-weight:500}
+  .interest-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .interest{padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-weight:600}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:0}
+  .cta{background:var(--black);color:#f5f4ef;border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  .cta h3{color:#fff;font-size:1.3rem;font-family:"IBM Plex Serif",serif}
+  .cta p{color:#c9c8bd;margin:4px 0 0}
+  .cta a{background:var(--gold-bright);color:#111;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  @media (max-width:760px){
+    .tabbar-inner{flex-wrap:wrap;overflow-x:visible;padding:0 8px}
+    .tab-btn{padding:12px 10px 10px;font-size:.94rem}
+    .quick-stats{grid-template-columns:1fr 1fr}
+    .grid2,.grid3,.projects{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:6px}
+    .cta{grid-template-columns:1fr}
+    main{padding:22px 16px 44px}
+    .masthead-inner{padding:24px 16px 20px}
+    footer{padding:0 16px 30px}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mono">Systems Engineering · Michigan Tech ’25</div>
+    <h1>Logan Laughrey</h1>
+    <p class="role"><strong>Systems engineer at Ford</strong> in an early-career program — with internships across automotive thermal protection, power delivery planning, and manufacturing quality.</p>
+    <div class="contact-row" aria-label="Contact">
+      <a href="mailto:lllaughr@mtu.edu">lllaughr@mtu.edu</a>
+      <a href="tel:+12489815054">(248) 981-5054</a>
+      <span>Highland, MI</span>
+    </div>
+    <div class="quick-stats" aria-label="Highlights">
+      <div class="stat"><b>B.S. Engineering</b><span>Systems Engineering, Michigan Tech</span></div>
+      <div class="stat"><b>Business Minor</b><span>3.54 GPA</span></div>
+      <div class="stat"><b>3 internships</b><span>Stellantis · Leidos · Milton</span></div>
+      <div class="stat"><b>Now at Ford</b><span>Early-career program</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Site sections">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-about" id="tab-about" data-tab="about">About</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-experience" id="tab-experience" data-tab="experience">Experience</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-projects" id="tab-projects" data-tab="projects">Projects</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-tab="skills">Skills</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-leadership" id="tab-leadership" data-tab="leadership">Leadership &amp; Interests</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ABOUT -->
+  <section class="panel active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+    <h2>Engineering that has to work in the real world.</h2>
+    <p class="lede">I’m a systems engineer who likes the point where analysis meets a physical test — instrumenting a vehicle and reading the data back, modeling a substation contingency, or turning a messy defect log into a process people actually use. <strong>Graduated from Michigan Technological University in 2025</strong> and now building my career at Ford.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="label">Profile</div>
+        <p>My degree paired systems engineering with a business minor, and my internships deliberately spanned three different industries: automotive at Stellantis, electric power delivery at Leidos, and manufacturing quality at Milton Manufacturing. That breadth is the point — systems thinking transfers, and each setting taught a different kind of rigor.</p>
+        <p>Outside work I build software tools for problems in my own life — tracking every road I’ve driven, comparing credit-card rewards properly, and finding game tickets without overpaying. Those projects live in the Projects tab.</p>
+      </div>
+      <aside class="card flat">
+        <div class="label">At a glance</div>
+        <ul class="fact-list">
+          <li><span>Current role</span><b>Ford — Early-Career Program</b></li>
+          <li><span>Degree</span><b>B.S. Engineering, 2025</b></li>
+          <li><span>Major</span><b>Systems Engineering</b></li>
+          <li><span>Minor</span><b>Business</b></li>
+          <li><span>GPA</span><b>3.54</b></li>
+          <li><span>Based in</span><b>Highland, MI</b></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div style="height:14px"></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="label">Education</div>
+        <h3>Michigan Technological University</h3>
+        <p>Houghton, MI — B.S. Engineering in Systems Engineering, with a Business Minor, 3.54 GPA. Graduated 2025.</p>
+      </div>
+      <div class="card">
+        <div class="label">Enterprise experience</div>
+        <h3>SAE Blizzard Baja</h3>
+        <p>Michigan Tech enterprise program, 2022–2023 — suspension and chassis sub-team, building an off-road competition vehicle.</p>
+      </div>
+      <div class="card">
+        <div class="label">Professional membership</div>
+        <h3>INCOSE</h3>
+        <p>Member of the International Council on Systems Engineering, through the Systems Engineering Association at Michigan Tech.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
+    <h2>Experience</h2>
+    <p class="lede">From the test cell to the substation to the paint line — then into a full-time early-career role at Ford after graduation.</p>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-date"><em>Current</em>Post-graduation</div>
+        <div>
+          <h3>Early-Career Program — Ford</h3>
+          <div class="where">Ford Motor Company</div>
+          <p>Early-career engineering program following graduation from Michigan Tech in 2025. Building on an internship background in vehicle thermal protection, systems documentation, and test-data analysis.</p>
+          <div class="tags"><span class="tag">Systems Engineering</span><span class="tag">Automotive</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-date">2024<em>Internship</em></div>
+        <div>
+          <h3>Thermal Protection Engineering Intern — Stellantis</h3>
+          <div class="where">Stellantis · Auburn Hills, MI</div>
+          <p>Streamlined the thermocouple channel list and its documentation, and led instrumentation of thermocouples on a new vehicle program. Tested vehicles in the climatic drive cell and on a hot trip, then verified thermal protection through data analysis and the aerothermal scorecard.</p>
+          <div class="tags"><span class="tag">Thermocouples</span><span class="tag">Climatic Drive Cell</span><span class="tag">Data Analysis</span><span class="tag">Aerothermal Scorecard</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-date">2023 — 2024<em>Internship</em></div>
+        <div>
+          <h3>Planning Engineering Intern — Leidos Engineering</h3>
+          <div class="where">Leidos Engineering · Walled Lake, MI</div>
+          <p>Consulted with the power delivery team and created project scopes for utility work. Evaluated recloser and capacitor bank placement in CYME and developed contingency plans for the loss of a substation.</p>
+          <div class="tags"><span class="tag">CYME</span><span class="tag">Power Delivery</span><span class="tag">Project Scoping</span><span class="tag">Contingency Planning</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-date">2022<em>Internship</em></div>
+        <div>
+          <h3>Quality Engineering Intern — Milton Manufacturing</h3>
+          <div class="where">Milton Manufacturing · Detroit, MI</div>
+          <p>Built a Smartsheet dashboard to track paint defects, designed a new quality-control process flow, and overhauled how raw-material inventory was tracked.</p>
+          <div class="tags"><span class="tag">Smartsheet</span><span class="tag">Quality Control</span><span class="tag">Process Flow</span><span class="tag">Inventory</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-date">2022 — 2023<em>Enterprise</em></div>
+        <div>
+          <h3>SAE Blizzard Baja Enterprise — Suspension / Chassis</h3>
+          <div class="where">Michigan Technological University · Houghton, MI</div>
+          <p>Suspension and chassis sub-team member on Michigan Tech’s Blizzard Baja SAE enterprise, designing and building an off-road competition vehicle.</p>
+          <div class="tags"><span class="tag">Baja SAE</span><span class="tag">Chassis</span><span class="tag">Suspension</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+    <h2>Projects</h2>
+    <p class="lede">Tools I built for myself and actually use. Each one started as a spreadsheet, a hunch, or an annoyance — and ended as working software.</p>
+    <div class="projects">
+      <article class="project">
+        <div class="project-top"><span class="num">01</span><span class="status">In use</span></div>
+        <h3>Road Tracker</h3>
+        <p>A Wandrer.earth-style tracker of unique roads driven across the US. Imports Google Timeline and GPX drives, map-matches them to the OpenStreetMap road network, and counts whole named roads over a mile. Michigan is fully built out — 90,510 miles of qualifying roads across all 83 counties — with a state-by-state pipeline planned for national coverage.</p>
+        <div class="meta"><span>Maps · GPX · Map-matching</span><span>2026</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="num">02</span><span class="status">Built</span></div>
+        <h3>Personal Finance Dashboard</h3>
+        <p>A private dashboard for net worth, accounts, loans, investments, and monthly spending — built as a simpler replacement for a subscription budgeting app I only used as an all-accounts view. Designed around linked-account sync so balances and transactions stay current without manual entry.</p>
+        <div class="meta"><span>Finance · Dashboards · Data sync</span><span>2026</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="num">03</span><span class="status">Playable</span></div>
+        <h3>The Floor — Home Edition</h3>
+        <p>A home version of the TV trivia duel <em>The Floor</em> for two players on a shared screen: pictures one at a time, a 45-second clock, and a floor grid that fills in the winner’s color. Ships with 32 playable categories and roughly 1,100 pictures, plus a bulk importer that finds and replaces flagged photos automatically.</p>
+        <div class="meta"><span>Game · 32 categories · ~1,100 images</span><span>2026</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="num">04</span><span class="status">In use</span></div>
+        <h3>Ticket Finder</h3>
+        <p>Searches six ticket marketplaces — TickPick, Gametime, SeatGeek, Vivid Seats, StubHub, and Ticketmaster — by team, date range, party size, max price per ticket, and max drive time. Built around how I actually buy: Steelers and Lions first, two tickets, under $150 each, compared on all-in price.</p>
+        <div class="meta"><span>Search · Price comparison · NFL / NBA / NHL / MLB</span><span>2026</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="num">05</span><span class="status">In use</span></div>
+        <h3>Rewards &amp; Loyalty Tracker</h3>
+        <p>An 11-tab tracker for five credit cards and seven-plus loyalty programs: multipliers, a “which card wins” calculator, sign-up bonus deadlines, rotating categories, merchant offers, transfer partners, and point balances — so no bonus window or expiring balance gets missed.</p>
+        <div class="meta"><span>Spreadsheet · Points &amp; miles · Offers</span><span>2026</span></div>
+      </article>
+
+      <article class="project">
+        <div class="project-top"><span class="num">06</span><span class="status">Exploring</span></div>
+        <h3>OBD Helper</h3>
+        <p>A no-subscription approach to OBD-II diagnostics on iPhone, paired with a Bluetooth Veepeak reader: fault codes plus live data across makes and models, with attention to the Stellantis readings that general-purpose apps tend to miss.</p>
+        <div class="meta"><span>Automotive · OBD-II · iPhone</span><span>2026</span></div>
+      </article>
+    </div>
+    <p style="color:var(--muted);margin-top:16px;font-size:.92rem">More detail on any project — screenshots, write-ups, or code — available on request.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
+    <h2>Technical skills</h2>
+    <p class="lede">Tools from coursework and three internships — modeling and simulation, utility planning, CAD, and the dashboards and scorecards that turn raw data into a decision.</p>
+    <div class="grid3">
+      <div class="card skill-group">
+        <h3>Engineering &amp; Modeling</h3>
+        <div class="chips">
+          <span class="chip">SysML</span><span class="chip">MATLAB</span><span class="chip">CYME</span><span class="chip">ArcGIS</span><span class="chip">Python (learning)</span>
+        </div>
+        <ul class="clean"><li>Thermal data analysis &amp; aerothermal scorecards</li><li>Recloser / capacitor bank placement studies</li><li>Substation contingency planning</li></ul>
+      </div>
+      <div class="card skill-group">
+        <h3>CAD &amp; Design</h3>
+        <div class="chips">
+          <span class="chip">Siemens NX</span><span class="chip">Teamcenter</span><span class="chip">Bluebeam Revu</span>
+        </div>
+        <ul class="clean"><li>Vehicle instrumentation — thermocouple layout &amp; channel lists</li><li>Baja SAE suspension &amp; chassis work</li></ul>
+      </div>
+      <div class="card skill-group">
+        <h3>Data, Quality &amp; Office</h3>
+        <div class="chips">
+          <span class="chip">Microsoft Office</span><span class="chip">Excel</span><span class="chip">Smartsheet</span>
+        </div>
+        <ul class="clean"><li>QC dashboards &amp; defect tracking</li><li>Quality process flow design</li><li>Technical presenting</li></ul>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+    <div class="cta">
+      <div><h3>Want the full resume?</h3><p>Email me and I’ll send the current PDF — this page is the living version.</p></div>
+      <a href="mailto:lllaughr@mtu.edu?subject=Resume%20request%20—%20Logan%20Laughrey">Email Logan</a>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="panel" id="panel-leadership" role="tabpanel" aria-labelledby="tab-leadership">
+    <h2>Leadership &amp; interests</h2>
+    <p class="lede">Elected roles at Michigan Tech — running a club team, representing it publicly, and serving as an officer of the systems engineering association.</p>
+    <div class="grid2">
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="label">2022 — Present</div>
+          <h3>President / PR Chair — Michigan Tech Baseball Club</h3>
+          <p>Voted into leadership to represent the club on social media and in person — building relationships, promoting the team, and helping run the program.</p>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="label">2024 — Present</div>
+          <h3>Secretary — Systems Engineering Association, Michigan Tech</h3>
+          <p>Officer of the systems engineering student association, with INCOSE membership — the professional society for systems engineers.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card flat">
+          <div class="label">Interests</div>
+          <div class="interest-grid">
+            <span class="interest">Mountain biking</span><span class="interest">Baseball</span><span class="interest">Cars</span><span class="interest">Snowboarding</span><span class="interest">Investing</span><span class="interest">Entrepreneurship</span><span class="interest">Golf</span><span class="interest">Disc golf</span><span class="interest">Travel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Logan Laughrey · Highland, MI</span>
+  <span><a href="mailto:lllaughr@mtu.edu">lllaughr@mtu.edu</a> · <a href="tel:+12489815054">(248) 981-5054</a></span>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = {};
+  tabs.forEach(function(t){ panels[t.getAttribute('data-tab')] = document.getElementById('panel-' + t.getAttribute('data-tab')); });
+  function select(name, focus){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if(on && focus) t.focus();
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].classList.toggle('active', k === name); });
+    try{ history.replaceState(null,'','#'+name); }catch(e){}
+    window.scrollTo({top: document.querySelector('.tabbar').offsetTop, behavior:'smooth'});
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t.getAttribute('data-tab'), false); });
+    t.addEventListener('keydown', function(e){
+      var idx = null;
+      if(e.key === 'ArrowRight') idx = (i+1) % tabs.length;
+      if(e.key === 'ArrowLeft') idx = (i-1+tabs.length) % tabs.length;
+      if(idx !== null){ e.preventDefault(); select(tabs[idx].getAttribute('data-tab'), true); }
+    });
+  });
+  var initial = (location.hash||'').replace('#','');
+  if(panels[initial]) select(initial, false);
+})();
+</script>
+</body>
+</html>
